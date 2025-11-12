@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App.Views.ItemListWebViewPage"
+             Title="Itens da Nota - WebView"
+             BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Padding="0">
+
+        <!-- Cabeçalho da Empresa -->
+        <VerticalStackLayout Grid.Row="0"
+                             Padding="20,20,20,15"
+                             BackgroundColor="White"
+                             IsVisible="{Binding CurrentNFCe, Converter={StaticResource ObjectNotNullConverter}}">
+            <Label Text="{Binding CurrentNFCe.NomeEmitente}"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="Black"
+                   HorizontalTextAlignment="Center"
+                   LineBreakMode="WordWrap" />
+            <Label Text="{Binding CurrentNFCe.CNPJ, StringFormat='CNPJ: {0}'}"
+                   FontSize="12"
+                   TextColor="#333333"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,5,0,0" />
+            <Label Text="{Binding CurrentNFCe.Estabelecimento}"
+                   FontSize="12"
+                   TextColor="#333333"
+                   HorizontalTextAlignment="Center"
+                   LineBreakMode="WordWrap"
+                   Margin="0,2,0,0" />
+        </VerticalStackLayout>
+
+        <!-- Status e indicador de carregamento -->
+        <VerticalStackLayout Grid.Row="1"
+                             Margin="15,10"
+                             Spacing="10">
+            <Label Text="{Binding StatusMessage}"
+                   TextColor="#666666"
+                   FontSize="14"
+                   HorizontalTextAlignment="Center"
+                   IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmptyConverter}}" />
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10" IsVisible="{Binding IsBusy}">
+                <ActivityIndicator IsRunning="{Binding IsBusy}" Color="#4285F4" />
+                <Label Text="Carregando dados da SEFAZ..."
+                       VerticalOptions="Center"
+                       TextColor="#666666" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+        <!-- Controles para WebView -->
+        <Frame Grid.Row="2"
+               Margin="15,5,15,10"
+               Padding="10"
+               BackgroundColor="#F5F5F5"
+               BorderColor="#CCCCCC"
+               CornerRadius="5"
+               HasShadow="False"
+               IsVisible="{Binding ShowWebViewControls}">
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <Button Grid.Column="0"
+                        Text="🔄 Recarregar"
+                        Command="{Binding ReloadWebViewCommand}"
+                        BackgroundColor="#4285F4"
+                        TextColor="White"
+                        FontSize="11"
+                        Padding="5"
+                        CornerRadius="5" />
+                <Button Grid.Column="1"
+                        Text="📊 Extrair"
+                        Command="{Binding ExtractItemsCommand}"
+                        BackgroundColor="#34A853"
+                        TextColor="White"
+                        FontSize="11"
+                        Padding="5"
+                        CornerRadius="5" />
+                <Button Grid.Column="2"
+                        Text="💾 Salvar"
+                        Command="{Binding SaveItemsCommand}"
+                        BackgroundColor="#FF6B35"
+                        TextColor="White"
+                        FontSize="11"
+                        Padding="5"
+                        CornerRadius="5"
+                        IsEnabled="{Binding HasExtractedItems}" />
+            </Grid>
+        </Frame>
+
+        <!-- Container Principal -->
+        <Grid Grid.Row="3">
+            <!-- WebView para carregar a página da SEFAZ -->
+            <Border Stroke="#CCCCCC"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    Margin="15,0,15,0"
+                    IsVisible="{Binding ShowWebView}">
+                <WebView x:Name="webView"
+                         Source="{Binding WebViewUrl}"
+                         Navigated="OnWebViewNavigated"
+                         Navigating="OnWebViewNavigating" />
+            </Border>
+
+            <!-- Lista de itens extraídos -->
+            <ScrollView IsVisible="{Binding ShowItemsList}">
+                <VerticalStackLayout Padding="20,5,20,5" Spacing="0">
+
+                    <!-- Itens Extraídos -->
+                    <CollectionView ItemsSource="{Binding ExtractedItems}">
+                        <CollectionView.EmptyView>
+                            <VerticalStackLayout VerticalOptions="Center"
+                                               HorizontalOptions="Center"
+                                               Padding="20"
+                                               Spacing="10">
+                                <Label Text="📋" FontSize="48" HorizontalOptions="Center" />
+                                <Label Text="Nenhum item extraído ainda"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center" />
+                                <Label Text="Use o WebView para carregar a página da NFC-e e extrair os itens."
+                                       FontSize="13"
+                                       TextColor="#666666"
+                                       HorizontalOptions="Center"
+                                       HorizontalTextAlignment="Center"
+                                       Margin="0,5,0,15" />
+                                <Button Text="🔍 Carregar WebView"
+                                        BackgroundColor="#4285F4"
+                                        TextColor="White"
+                                        Command="{Binding ReloadWebViewCommand}"
+                                        HorizontalOptions="Center"
+                                        Padding="25,10"
+                                        CornerRadius="5" />
+                            </VerticalStackLayout>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <VerticalStackLayout Spacing="5" Margin="0,8,0,8">
+
+                                    <!-- Linha 1: Nome do Produto e Código + Valor Total -->
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                        <!-- Nome e Código -->
+                                        <Label Grid.Column="0"
+                                               VerticalOptions="Start">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{Binding Descricao}"
+                                                          FontAttributes="Bold"
+                                                          FontSize="13"
+                                                          TextColor="Black" />
+                                                    <Span Text=" " />
+                                                    <Span Text="{Binding Codigo, StringFormat='(Código: {0})'}"
+                                                          FontSize="11"
+                                                          TextColor="#666666" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+
+                                        <!-- Vl. Total (label e valor) -->
+                                        <VerticalStackLayout Grid.Column="1"
+                                                            Spacing="0"
+                                                            HorizontalOptions="End">
+                                            <Label Text="Vl. Total"
+                                                   FontSize="11"
+                                                   TextColor="Black"
+                                                   HorizontalTextAlignment="End" />
+                                            <Label Text="{Binding ValorTotal, StringFormat='{0:N2}'}"
+                                                   FontSize="14"
+                                                   FontAttributes="Bold"
+                                                   TextColor="Black"
+                                                   HorizontalTextAlignment="End" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+
+                                    <!-- Linha 2: Detalhes (Qtde, UN, Vl. Unit.) -->
+                                    <Label Margin="0,2,0,5">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="Qtde.:" FontSize="12" TextColor="#666666" />
+                                                <Span Text="{Binding Quantidade, StringFormat='{0:N3}'}" FontSize="12" TextColor="Black" />
+                                                <Span Text="    UN: " FontSize="12" TextColor="#666666" />
+                                                <Span Text="{Binding UnidadeMedida}" FontSize="12" TextColor="Black" />
+                                                <Span Text="    Vl. Unit.: " FontSize="12" TextColor="#666666" />
+                                                <Span Text="{Binding ValorUnitario, StringFormat='{0:N2}'}" FontSize="12" TextColor="Black" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+
+                                    <!-- Status da extração e Categoria -->
+                                    <HorizontalStackLayout Spacing="10" Margin="0,0,0,5">
+                                        <Label Text="✅ Extraído via WebView"
+                                               FontSize="10"
+                                               TextColor="#34A853" />
+                                        <Label Text="{Binding Categoria, StringFormat='• {0}'}"
+                                               FontSize="10"
+                                               TextColor="#666666"
+                                               IsVisible="{Binding Categoria, Converter={StaticResource StringNotEmptyConverter}}" />
+                                    </HorizontalStackLayout>
+
+                                    <!-- Linha Separadora -->
+                                    <BoxView HeightRequest="1"
+                                            BackgroundColor="#DDDDDD"
+                                            HorizontalOptions="FillAndExpand"
+                                            Margin="0,5,0,0" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+
+        <!-- Rodapé com Totalizadores -->
+        <Frame Grid.Row="4"
+               Padding="20,15,20,15"
+               BackgroundColor="#F5F5F5"
+               CornerRadius="0"
+               HasShadow="False"
+               BorderColor="Transparent"
+               IsVisible="{Binding ShowItemsList}">
+            <VerticalStackLayout Spacing="10">
+
+                <!-- Quantidade Total de Itens -->
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <Label Grid.Column="0"
+                           Text="Qtd. total de itens:"
+                           FontSize="13"
+                           TextColor="Black"
+                           VerticalOptions="Center" />
+                    <Label Grid.Column="1"
+                           Text="{Binding ExtractedItems.Count}"
+                           FontSize="13"
+                           TextColor="Black"
+                           HorizontalOptions="End"
+                           VerticalOptions="Center" />
+                </Grid>
+
+                <!-- Linha Separadora -->
+                <BoxView HeightRequest="1"
+                        BackgroundColor="#CCCCCC"
+                        HorizontalOptions="FillAndExpand"
+                        Margin="0,5,0,5" />
+
+                <!-- Valor Total a Pagar -->
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <Label Grid.Column="0"
+                           Text="Valor a pagar R$:"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           TextColor="Black"
+                           VerticalOptions="Center" />
+                    <Label Grid.Column="1"
+                           Text="{Binding CurrentNFCe.ValorTotal, StringFormat='{0:N2}'}"
+                           FontSize="17"
+                           FontAttributes="Bold"
+                           TextColor="Black"
+                           HorizontalOptions="End"
+                           VerticalOptions="Center" />
+                </Grid>
+
+                <!-- Forma de Pagamento -->
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,10,0,0">
+                    <Label Grid.Column="0"
+                           Text="Forma de pagamento:"
+                           FontSize="13"
+                           TextColor="Black"
+                           VerticalOptions="Center" />
+                    <Label Grid.Column="1"
+                           Text="Valor pago R$:"
+                           FontSize="13"
+                           TextColor="Black"
+                           HorizontalOptions="End"
+                           VerticalOptions="Center" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <Label Grid.Column="0"
+                           Text="Cartão de Débito"
+                           FontSize="13"
+                           TextColor="Black"
+                           VerticalOptions="Center" />
+                    <Label Grid.Column="1"
+                           Text="{Binding CurrentNFCe.ValorTotal, StringFormat='{0:N2}'}"
+                           FontSize="13"
+                           TextColor="Black"
+                           HorizontalOptions="End"
+                           VerticalOptions="Center" />
+                </Grid>
+
+                <!-- Info da última extração -->
+                <Label Text="{Binding LastExtractionTime, StringFormat='Última extração: {0:dd/MM/yyyy HH:mm:ss}'}"
+                       FontSize="10"
+                       TextColor="#999999"
+                       HorizontalTextAlignment="Center"
+                       Margin="0,10,0,0"
+                       IsVisible="{Binding LastExtractionTime, Converter={StaticResource ObjectNotNullConverter}}" />
+            </VerticalStackLayout>
+        </Frame>
+
+    </Grid>
+</ContentPage>

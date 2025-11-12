@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App.Views.SettingsPage"
+             Title="Configurações">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            <!-- Informações do usuário -->
+            <Frame BorderColor="LightGray" Padding="15" >
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Usuário Atual" FontAttributes="Bold" FontSize="16" />
+                    <Label Text="{Binding CurrentUser}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Alteração de senha -->
+            <Frame BorderColor="LightGray" Padding="15" >
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Alterar Senha" FontAttributes="Bold" FontSize="16" />
+
+                    <Label Text="Nova Senha" />
+                    <Entry IsPassword="True" Text="{Binding NewPassword}" Placeholder="Digite a nova senha" />
+
+                    <Label Text="Confirmar Senha" />
+                    <Entry IsPassword="True" Text="{Binding ConfirmPassword}" Placeholder="Confirme a nova senha" />
+
+                    <Button Text="Alterar Senha" Command="{Binding ChangePasswordCommand}"
+                            Margin="0,10,0,0" HorizontalOptions="Center" />
+
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                                      HorizontalOptions="Center" Margin="0,10,0,0" />
+
+                    <Label Text="{Binding StatusMessage}"
+                           IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmptyConverter}}"
+                           HorizontalOptions="Center" Margin="0,10,0,0" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Informações do aplicativo -->
+            <Frame BorderColor="LightGray" Padding="15" >
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Sobre o Aplicativo" FontAttributes="Bold" FontSize="16" />
+                    <Label Text="Versão: 1.0.0" />
+                    <Label Text="© 2023 - Todos os direitos reservados" />
+                </VerticalStackLayout>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

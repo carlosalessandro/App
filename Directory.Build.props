@@ -1,0 +1,26 @@
+<Project>
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('windows'))">
+    <!-- CRÍTICO: Prevenir carregamento de SDKs iOS/Android/MacCatalyst no Windows -->
+    <DisableXamarinProjectPropertyEvaluation>true</DisableXamarinProjectPropertyEvaluation>
+    <SkipValidateTfms>true</SkipValidateTfms>
+    
+    <!-- Definir explicitamente que estamos apenas no Windows -->
+    <_IsWindows>true</_IsWindows>
+    <_IsiOS>false</_IsiOS>
+    <_IsAndroid>false</_IsAndroid>
+    <_IsMacCatalyst>false</_IsMacCatalyst>
+    
+    <!-- Prevenir importação de arquivos .targets problemáticos -->
+    <ImportXamarinIOSTargets>false</ImportXamarinIOSTargets>
+    <ImportXamarinAndroidTargets>false</ImportXamarinAndroidTargets>
+    <ImportXamarinMacTargets>false</ImportXamarinMacTargets>
+    
+    <!-- Desabilitar workloads iOS/Android completamente -->
+    <_XamarinIOSBuildTargetsImported>true</_XamarinIOSBuildTargetsImported>
+    <_XamarinAndroidBuildTargetsImported>true</_XamarinAndroidBuildTargetsImported>
+    <_XamarinMacBuildTargetsImported>true</_XamarinMacBuildTargetsImported>
+    
+    <!-- Prevenir avaliação de propriedades problemáticas -->
+    <_TaskAssemblyFileNameWindows>dummy.dll</_TaskAssemblyFileNameWindows>
+  </PropertyGroup>
+</Project>

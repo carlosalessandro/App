@@ -1,0 +1,11 @@
+# Dependências necessárias para o Selenium
+# Adicionar estas referências no arquivo .csproj:
+
+<PackageReference Include="Selenium.WebDriver" Version="4.15.0" />
+<PackageReference Include="Selenium.WebDriver.ChromeDriver" Version="119.0.6045.10500" />
+<PackageReference Include="Selenium.Support" Version="4.15.0" />
+
+# Para adicionar via comando:
+# dotnet add package Selenium.WebDriver
+# dotnet add package Selenium.WebDriver.ChromeDriver  
+# dotnet add package Selenium.Support

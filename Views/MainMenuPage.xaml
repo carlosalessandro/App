@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="App.Views.MainMenuPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="NFCe Scanner - Menu Principal"
+             BackgroundColor="#f8fafc">
+
+    <Grid RowDefinitions="Auto,*">
+        
+        <!-- Header -->
+        <Border Grid.Row="0" 
+                BackgroundColor="#1e40af" 
+                Padding="20,15">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                
+                <Image Grid.Column="0" 
+                       Source="Icons/qr_scanner.svg" 
+                       WidthRequest="40" 
+                       HeightRequest="40"/>
+                
+                <StackLayout Grid.Column="1" 
+                             Spacing="2" 
+                             Margin="15,0,0,0">
+                    <Label Text="NFCe Scanner" 
+                           FontSize="22" 
+                           FontAttributes="Bold" 
+                           TextColor="White"/>
+                    <Label Text="Sistema Completo de Gestão" 
+                           FontSize="14" 
+                           TextColor="#e2e8f0"/>
+                </StackLayout>
+                
+                <Button Grid.Column="2" 
+                        x:Name="ConfigButton" 
+                        Text="⚙️" 
+                        FontSize="20" 
+                        BackgroundColor="Transparent" 
+                        TextColor="White" 
+                        WidthRequest="40" 
+                        HeightRequest="40"
+                        Command="{Binding ExecuteConfiguracoesCommand}"/>
+            </Grid>
+        </Border>
+
+        <!-- Menu Principal -->
+        <ScrollView Grid.Row="1" Padding="15">
+            <StackLayout Spacing="20">
+
+                <!-- Seção PDV -->
+                <Border BackgroundColor="White" 
+                        Stroke="#e5e7eb" 
+                        StrokeThickness="1" 
+                        Padding="0" 
+                        >
+                    <StackLayout>
+                        
+                        <!-- Header da Seção -->
+                        <Border BackgroundColor="#10b981" 
+                                Padding="15,12" 
+                                >
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                <Image Grid.Column="0" 
+                                       Source="Icons/shopping_cart.svg" 
+                                       WidthRequest="24" 
+                                       HeightRequest="24"/>
+                                <Label Grid.Column="1" 
+                                       Text="💰 PDV - Ponto de Venda" 
+                                       FontSize="18" 
+                                       FontAttributes="Bold" 
+                                       TextColor="White" 
+                                       Margin="10,0,0,0" 
+                                       VerticalOptions="Center"/>
+                                <Label Grid.Column="2" 
+                                       Text="▼" 
+                                       FontSize="16" 
+                                       TextColor="White" 
+                                       VerticalOptions="Center"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Itens do Submenu PDV -->
+                        <StackLayout x:Name="PDVSubmenu" Padding="15,10" Spacing="8">
+                            
+                            <Button Text="🛒 Nova Venda" 
+                                    BackgroundColor="#059669" 
+                                    TextColor="White" 
+                                    CornerRadius="8" 
+                                    Padding="0,12" 
+                                    FontSize="16"
+                                    Command="{Binding ExecuteNovaVendaCommand}"/>
+                            
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Button Grid.Column="0" 
+                                        Text="📦 Produtos" 
+                                        BackgroundColor="#0ea5e9" 
+                                        TextColor="White" 
+                                        CornerRadius="8" 
+                                        Padding="0,10" 
+                                        FontSize="14"
+                                        Command="{Binding ExecuteProdutosCommand}"/>
+                                <Button Grid.Column="1" 
+                                        Text="👥 Clientes" 
+                                        BackgroundColor="#8b5cf6" 
+                                        TextColor="White" 
+                                        CornerRadius="8" 
+                                        Padding="0,10" 
+                                        FontSize="14"
+                                        Command="{Binding ExecuteClientesCommand}"/>
+                            </Grid>
+                            
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Button Grid.Column="0" 
+                                        Text="📊 Vendas" 
+                                        BackgroundColor="#f59e0b" 
+                                        TextColor="White" 
+                                        CornerRadius="8" 
+                                        Padding="0,10" 
+                                        FontSize="14"
+                                        Command="{Binding ExecuteVendasCommand}"/>
+                                <Button Grid.Column="1" 
+                                        Text="📈 Relatórios" 
+                                        BackgroundColor="#ef4444" 
+                                        TextColor="White" 
+                                        CornerRadius="8" 
+                                        Padding="0,10" 
+                                        FontSize="14"
+                                        Command="{Binding ExecuteRelatoriosCommand}"/>
+                            </Grid>
+                        </StackLayout>
+                    </StackLayout>
+                </Border>
+
+                <!-- Seção NFC-e -->
+                <Border BackgroundColor="White" 
+                        Stroke="#e5e7eb" 
+                        StrokeThickness="1" 
+                        Padding="0" 
+                       >
+                    <StackLayout>
+                        
+                        <!-- Header da Seção -->
+                        <Border BackgroundColor="#3b82f6" 
+                                Padding="15,12" 
+                                >
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                <Image Grid.Column="0" 
+                                       Source="Icons/qr_scanner.svg" 
+                                       WidthRequest="24" 
+                                       HeightRequest="24"/>
+                                <Label Grid.Column="1" 
+                                       Text="📋 NFC-e - Notas Fiscais" 
+                                       FontSize="18" 
+                                       FontAttributes="Bold" 
+                                       TextColor="White" 
+                                       Margin="10,0,0,0" 
+                                       VerticalOptions="Center"/>
+                                <Label Grid.Column="2" 
+                                       Text="▼" 
+                                       FontSize="16" 
+                                       TextColor="White" 
+                                       VerticalOptions="Center"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Itens do Submenu NFC-e -->
+                        <StackLayout x:Name="NFCeSubmenu" Padding="15,10" Spacing="8">
+                            
+                            <Button Text="📷 Escanear QR Code" 
+                                    BackgroundColor="#2563eb" 
+                                    TextColor="White" 
+                                    CornerRadius="8" 
+                                    Padding="0,12" 
+                                    FontSize="16"
+                                    />
+                            
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Button Grid.Column="0" 
+                                        Text="🌐 Portal SC" 
+                                        BackgroundColor="#1d4ed8" 
+                                        TextColor="White" 
+                                        CornerRadius="8" 
+                                        Padding="0,10" 
+                                        FontSize="14"
+                                        />
+                                <Button Grid.Column="1" 
+                                        Text="📝 Inserir URL" 
+                                        BackgroundColor="#7c3aed" 
+                                        TextColor="White" 
+                                        CornerRadius="8" 
+                                        Padding="0,10" 
+                                        FontSize="14"
+                                        />
+                            </Grid>
+                            
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Button Grid.Column="0" 
+                                        Text="📚 Histórico" 
+                                        BackgroundColor="#0891b2" 
+                                        TextColor="White" 
+                                        CornerRadius="8" 
+                                        Padding="0,10" 
+                                        FontSize="14"
+                                        />
+                                <Button Grid.Column="1" 
+                                        Text="📊 Estatísticas" 
+                                        BackgroundColor="#0d9488" 
+                                        TextColor="White" 
+                                        CornerRadius="8" 
+                                        Padding="0,10" 
+                                        FontSize="14"
+                                        />
+                            </Grid>
+                        </StackLayout>
+                    </StackLayout>
+                </Border>
+
+                <!-- Seção Ferramentas -->
+                <Border BackgroundColor="White" 
+                        Stroke="#e5e7eb" 
+                        StrokeThickness="1" 
+                        Padding="0" 
+                        >
+                    <StackLayout>
+                        
+                        <!-- Header da Seção -->
+                        <Border BackgroundColor="#f59e0b" 
+                                Padding="15,12" 
+                               >
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                <Image Grid.Column="0" 
+                                       Source="Icons/settings.svg" 
+                                       WidthRequest="24" 
+                                       HeightRequest="24"/>
+                                <Label Grid.Column="1" 
+                                       Text="🔧 Ferramentas e Configurações" 
+                                       FontSize="18" 
+                                       FontAttributes="Bold" 
+                                       TextColor="White" 
+                                       Margin="10,0,0,0" 
+                                       VerticalOptions="Center"/>
+                                <Label Grid.Column="2" 
+                                       Text="▼" 
+                                       FontSize="16" 
+                                       TextColor="White" 
+                                       VerticalOptions="Center"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Itens do Submenu Ferramentas -->
+                        <StackLayout x:Name="FerramentasSubmenu" Padding="15,10" Spacing="8">
+                            
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Button Grid.Column="0" 
+                                        Text="💾 Backup" 
+                                        BackgroundColor="#dc2626" 
+                                        TextColor="White" 
+                                        CornerRadius="8" 
+                                        Padding="0,10" 
+                                        FontSize="14"
+                                        />
+                                <Button Grid.Column="1" 
+                                        Text="📤 Exportar" 
+                                        BackgroundColor="#ea580c" 
+                                        TextColor="White" 
+                                        CornerRadius="8" 
+                                        Padding="0,10" 
+                                        FontSize="14"
+                                        />
+                            </Grid>
+                            
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Button Grid.Column="0" 
+                                        Text="⚙️ Configurações" 
+                                        BackgroundColor="#6b7280" 
+                                        TextColor="White" 
+                                        CornerRadius="8" 
+                                        Padding="0,10" 
+                                        FontSize="14"
+                                        />
+                                <Button Grid.Column="1" 
+                                        Text="ℹ️ Sobre" 
+                                        BackgroundColor="#4b5563" 
+                                        TextColor="White" 
+                                        CornerRadius="8" 
+                                        Padding="0,10" 
+                                        FontSize="14"
+                                        />
+                            </Grid>
+                        </StackLayout>
+                    </StackLayout>
+                </Border>
+
+                <!-- Seção Exemplos -->
+                <Border BackgroundColor="White" 
+                        Stroke="#e5e7eb" 
+                        StrokeThickness="1" 
+                        Padding="0" 
+                       >
+                    <StackLayout>
+                        
+                        <!-- Header da Seção -->
+                        <Border BackgroundColor="#8b5cf6" 
+                                Padding="15,12" 
+                                >
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                <Image Grid.Column="0" 
+                                       Source="Icons/analytics.svg" 
+                                       WidthRequest="24" 
+                                       HeightRequest="24"/>
+                                <Label Grid.Column="1" 
+                                       Text="🧪 Exemplos e Testes" 
+                                       FontSize="18" 
+                                       FontAttributes="Bold" 
+                                       TextColor="White" 
+                                       Margin="10,0,0,0" 
+                                       VerticalOptions="Center"/>
+                                <Label Grid.Column="2" 
+                                       Text="▼" 
+                                       FontSize="16" 
+                                       TextColor="White" 
+                                       VerticalOptions="Center"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Itens do Submenu Exemplos -->
+                        <StackLayout x:Name="ExemplosSubmenu" Padding="15,10" Spacing="8">
+                            
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Button Grid.Column="0" 
+                                        Text="🎨 Ícones" 
+                                        BackgroundColor="#7c2d12" 
+                                        TextColor="White" 
+                                        CornerRadius="8" 
+                                        Padding="0,10" 
+                                        FontSize="14"
+                                        />
+                                <Button Grid.Column="1" 
+                                        Text="🚀 Selenium" 
+                                        BackgroundColor="#581c87" 
+                                        TextColor="White" 
+                                        CornerRadius="8" 
+                                        Padding="0,10" 
+                                        FontSize="14"
+                                        />
+                            </Grid>
+                        </StackLayout>
+                    </StackLayout>
+                </Border>
+
+                <!-- Estatísticas Rápidas -->
+                <Border BackgroundColor="White" 
+                        Stroke="#e5e7eb" 
+                        StrokeThickness="1" 
+                        Padding="20" 
+                       >
+                    <StackLayout Spacing="15">
+                        
+                        <Label Text="📊 Estatísticas Rápidas" 
+                               FontSize="18" 
+                               FontAttributes="Bold" 
+                               TextColor="#374151" 
+                               HorizontalOptions="Center"/>
+                        
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                            
+                            <Border Grid.Column="0" 
+                                    BackgroundColor="#f0f9ff" 
+                                    Stroke="#0ea5e9" 
+                                    StrokeThickness="1" 
+                                    Padding="10" 
+                                    >
+                                <StackLayout Spacing="5">
+                                    <Label x:Name="TotalVendasLabel" 
+                                           Text="0" 
+                                           FontSize="20" 
+                                           FontAttributes="Bold" 
+                                           TextColor="#0ea5e9" 
+                                           HorizontalOptions="Center"/>
+                                    <Label Text="Vendas" 
+                                           FontSize="12" 
+                                           TextColor="#64748b" 
+                                           HorizontalOptions="Center"/>
+                                </StackLayout>
+                            </Border>
+                            
+                            <Border Grid.Column="1" 
+                                    BackgroundColor="#f0fdf4" 
+                                    Stroke="#10b981" 
+                                    StrokeThickness="1" 
+                                    Padding="10" 
+                                    >
+                                <StackLayout Spacing="5">
+                                    <Label x:Name="TotalNFCeLabel" 
+                                           Text="0" 
+                                           FontSize="20" 
+                                           FontAttributes="Bold" 
+                                           TextColor="#10b981" 
+                                           HorizontalOptions="Center"/>
+                                    <Label Text="NFC-e" 
+                                           FontSize="12" 
+                                           TextColor="#64748b" 
+                                           HorizontalOptions="Center"/>
+                                </StackLayout>
+                            </Border>
+                            
+                            <Border Grid.Column="2" 
+                                    BackgroundColor="#fefce8" 
+                                    Stroke="#f59e0b" 
+                                    StrokeThickness="1" 
+                                    Padding="10" 
+                                    >
+                                <StackLayout Spacing="5">
+                                    <Label x:Name="TotalProdutosLabel" 
+                                           Text="0" 
+                                           FontSize="20" 
+                                           FontAttributes="Bold" 
+                                           TextColor="#f59e0b" 
+                                           HorizontalOptions="Center"/>
+                                    <Label Text="Produtos" 
+                                           FontSize="12" 
+                                           TextColor="#64748b" 
+                                           HorizontalOptions="Center"/>
+                                </StackLayout>
+                            </Border>
+                        </Grid>
+                    </StackLayout>
+                </Border>
+
+            </StackLayout>
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

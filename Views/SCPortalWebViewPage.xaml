@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="App.Views.SCPortalWebViewPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Portal SC - Extração WebView"
+             BackgroundColor="#f8fafc">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        
+        <!-- Header -->
+        <Frame Grid.Row="0" 
+               BackgroundColor="#1e40af" 
+                
+               Padding="20,15">
+            <StackLayout Orientation="Horizontal" Spacing="15">
+                <Image Source="Icons/qr_scanner.svg" 
+                       WidthRequest="32" 
+                       HeightRequest="32"/>
+                <Label Text="Portal Santa Catarina" 
+                       FontSize="20" 
+                       FontAttributes="Bold" 
+                       TextColor="White" 
+                       VerticalOptions="Center"/>
+            </StackLayout>
+        </Frame>
+
+        <!-- WebView Container -->
+        <Border Grid.Row="1" 
+                Stroke="#e2e8f0" 
+                StrokeThickness="1" 
+                Margin="10">
+            <Grid RowDefinitions="Auto,*">
+                
+                <!-- URL Bar -->
+                <Frame Grid.Row="0" 
+                       BackgroundColor="White" 
+                       BorderColor="#cbd5e1" 
+                        
+                       Padding="15,10" 
+                       Margin="10,10,10,5">
+                    <StackLayout Orientation="Horizontal" Spacing="10">
+                        <Entry x:Name="UrlEntry" 
+                               Placeholder="Cole aqui a URL da nota fiscal SC..." 
+                               FontSize="14" 
+                               HorizontalOptions="FillAndExpand"
+                               Text="https://sat.sef.sc.gov.br/nfce/consulta?p=42251009477652004779651170000401431910501898|2|1|1|F7B1D144F992A290EE192C870B5F362A546D63FC"/>
+                        <Button x:Name="LoadButton" 
+                                Text="Carregar" 
+                                BackgroundColor="#10b981" 
+                                TextColor="White" 
+                                 
+                                Padding="15,8"
+                                Clicked="OnLoadButtonClicked"/>
+                    </StackLayout>
+                </Frame>
+
+                <!-- WebView -->
+                <WebView x:Name="MainWebView" 
+                         Grid.Row="1" 
+                         Margin="10,5,10,10"/>
+            </Grid>
+        </Border>
+
+        <!-- Action Buttons -->
+        <Frame Grid.Row="2" 
+               BackgroundColor="White" 
+               BorderColor="#e2e8f0" 
+                
+               Padding="20,15">
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="15">
+                
+                <Button Grid.Column="0" 
+                        x:Name="ExtractButton" 
+                        Text="🔍 Extrair Dados" 
+                        BackgroundColor="#3b82f6" 
+                        TextColor="White" 
+                         
+                        Padding="0,12"
+                        Clicked="OnExtractButtonClicked"/>
+                
+                <Button Grid.Column="1" 
+                        x:Name="ViewDataButton" 
+                        Text="📊 Ver Dados" 
+                        BackgroundColor="#8b5cf6" 
+                        TextColor="White" 
+                         
+                        Padding="0,12"
+                        Clicked="OnViewDataButtonClicked"/>
+                
+                <Button Grid.Column="2" 
+                        x:Name="ClearButton" 
+                        Text="🗑️ Limpar" 
+                        BackgroundColor="#6b7280" 
+                        TextColor="White" 
+                         
+                        Padding="0,12"
+                        Clicked="OnClearButtonClicked"/>
+            </Grid>
+        </Frame>
+
+    </Grid>
+
+    <!-- Loading Overlay -->
+    <Grid x:Name="LoadingOverlay" 
+          IsVisible="False" 
+          BackgroundColor="#80000000">
+        <Frame BackgroundColor="White" 
+                
+               Padding="30" 
+               HorizontalOptions="Center" 
+               VerticalOptions="Center">
+            <StackLayout Spacing="15">
+                <ActivityIndicator IsRunning="True" 
+                                   Color="#1e40af" 
+                                   WidthRequest="40" 
+                                   HeightRequest="40"/>
+                <Label x:Name="LoadingLabel" 
+                       Text="Carregando página..." 
+                       FontSize="16" 
+                       TextColor="#374151" 
+                       HorizontalOptions="Center"/>
+            </StackLayout>
+        </Frame>
+    </Grid>
+
+</ContentPage>

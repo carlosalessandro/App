@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:App.ViewModels"
+             x:Class="App.Views.QRCodePage"
+             Title="Consulta QRCode NFC-e">
+
+
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          Padding="20">
+
+        <VerticalStackLayout Grid.Row="0"
+                             Spacing="15">
+
+            <Label Text="Consulta de NFC-e por QRCode"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Entry Placeholder="Cole o conteúdo do QRCode aqui"
+                   Text="{Binding QRCodeContent}"
+                   Margin="0,10,0,0"
+                   HeightRequest="80"
+                   VerticalTextAlignment="Start" />
+
+            <Button Text="📋 Colar QR Code de Teste"
+                    Clicked="OnTestQRCodeClicked"
+                    BackgroundColor="LightGray"
+                    TextColor="Black"
+                    FontSize="12"
+                    Margin="0,5,0,0" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="Processar QRCode"
+                        Command="{Binding ProcessQRCodeCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"
+                        Grid.Column="0" />
+
+                <Button Text="Escanear QRCode"
+                        Command="{Binding ScanQRCodeCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}"
+                        Grid.Column="1" />
+            </Grid>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center" />
+
+            <Label Text="{Binding StatusMessage}"
+                   TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Secondary}}"
+                   HorizontalOptions="Center"
+                   IsVisible="{Binding StatusMessage, Converter={StaticResource StringNotEmptyConverter}}" />
+        </VerticalStackLayout>
+
+        <Frame Grid.Row="1"
+               BorderColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Secondary}}"
+               Margin="0,20,0,0"
+               IsVisible="{Binding CurrentNFCe, Converter={StaticResource ObjectNotNullConverter}}">
+
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Detalhes da NFC-e"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center" />
+
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="10" ColumnSpacing="10">
+                    <Label Text="CNPJ:" Grid.Row="0" Grid.Column="0" FontAttributes="Bold" />
+                    <Label Text="{Binding CurrentNFCe.CNPJ}" Grid.Row="0" Grid.Column="1" />
+
+                    <Label Text="Emitente:" Grid.Row="1" Grid.Column="0" FontAttributes="Bold" />
+                    <Label Text="{Binding CurrentNFCe.NomeEmitente}" Grid.Row="1" Grid.Column="1" />
+
+                    <Label Text="Data:" Grid.Row="2" Grid.Column="0" FontAttributes="Bold" />
+                    <Label Text="{Binding CurrentNFCe.DataEmissao, StringFormat='{0:dd/MM/yyyy HH:mm}'}" Grid.Row="2" Grid.Column="1" />
+
+                    <Label Text="Valor Total:" Grid.Row="3" Grid.Column="0" FontAttributes="Bold" />
+                    <Label Text="{Binding CurrentNFCe.ValorTotal, StringFormat='R$ {0:N2}'}" Grid.Row="3" Grid.Column="1" />
+                </Grid>
+
+                <Button Text="Ver Itens da Nota"
+                        Command="{Binding ViewItemsCommand}"
+                        Margin="0,10,0,0"
+                        HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Frame>
+
+    </Grid>
+
+</ContentPage>

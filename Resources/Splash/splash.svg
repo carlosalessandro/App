@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="456" height="456" viewBox="0 0 456 456" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="splashGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#0f172a;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#1e40af;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+        </linearGradient>
+        <radialGradient id="glowEffect" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:0.3" />
+            <stop offset="100%" style="stop-color:#1e40af;stop-opacity:0" />
+        </radialGradient>
+    </defs>
+    
+    <!-- Background -->
+    <rect x="0" y="0" width="456" height="456" fill="url(#splashGradient)" />
+    
+    <!-- Glow effect -->
+    <circle cx="228" cy="228" r="200" fill="url(#glowEffect)" />
+    
+    <!-- Main document -->
+    <rect x="128" y="100" width="200" height="280" fill="#ffffff" rx="16" stroke="#e2e8f0" stroke-width="2" opacity="0.95"/>
+    
+    <!-- Document header with NFC-e branding -->
+    <rect x="140" y="115" width="176" height="50" fill="#1e40af" rx="8"/>
+    <text x="228" y="135" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">NOTA FISCAL</text>
+    <text x="228" y="155" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#ffffff">NFC-e</text>
+    
+    <!-- Document content lines -->
+    <line x1="150" y1="185" x2="306" y2="185" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="150" y1="205" x2="280" y2="205" stroke="#e5e7eb" stroke-width="1"/>
+    <line x1="150" y1="225" x2="290" y2="225" stroke="#e5e7eb" stroke-width="1"/>
+    <line x1="150" y1="245" x2="260" y2="245" stroke="#e5e7eb" stroke-width="1"/>
+    
+    <!-- Product items representation -->
+    <rect x="150" y="265" width="156" height="15" fill="#f8fafc" rx="2"/>
+    <rect x="150" y="285" width="156" height="15" fill="#f1f5f9" rx="2"/>
+    <rect x="150" y="305" width="156" height="15" fill="#f8fafc" rx="2"/>
+    
+    <!-- QR Code -->
+    <rect x="240" y="330" width="48" height="48" fill="#1f2937" rx="4"/>
+    <!-- QR pattern -->
+    <rect x="244" y="334" width="6" height="6" fill="#ffffff"/>
+    <rect x="254" y="334" width="6" height="6" fill="#ffffff"/>
+    <rect x="264" y="334" width="6" height="6" fill="#ffffff"/>
+    <rect x="274" y="334" width="6" height="6" fill="#ffffff"/>
+    <rect x="244" y="344" width="6" height="6" fill="#ffffff"/>
+    <rect x="264" y="344" width="6" height="6" fill="#ffffff"/>
+    <rect x="244" y="354" width="6" height="6" fill="#ffffff"/>
+    <rect x="254" y="354" width="6" height="6" fill="#ffffff"/>
+    <rect x="274" y="354" width="6" height="6" fill="#ffffff"/>
+    <rect x="244" y="364" width="6" height="6" fill="#ffffff"/>
+    <rect x="254" y="364" width="6" height="6" fill="#ffffff"/>
+    <rect x="264" y="364" width="6" height="6" fill="#ffffff"/>
+    <rect x="274" y="364" width="6" height="6" fill="#ffffff"/>
+    
+    <!-- Scanner animation elements -->
+    <line x1="160" y1="350" x2="220" y2="350" stroke="#10b981" stroke-width="2" opacity="0.8">
+        <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+    </line>
+    
+    <!-- App title -->
+    <text x="228" y="420" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#ffffff">NFCe Scanner</text>
+    <text x="228" y="440" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#94a3b8">Leitor de Notas Fiscais</text>
+</svg>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App.Views.DashboardPage"
+             Title="Dashboard - Análise de NFC-e">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Cabeçalho -->
+        <VerticalStackLayout Grid.Row="0" Padding="20,10" BackgroundColor="{StaticResource Primary}">
+            <Label Text="Dashboard de Análise de Notas"
+                   FontSize="24"
+                   TextColor="White"
+                   HorizontalOptions="Center" />
+            <Label Text="{Binding StatusMessage}"
+                   FontSize="14"
+                   TextColor="White"
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <!-- Conteúdo Principal -->
+        <ScrollView Grid.Row="1">
+            <Grid RowDefinitions="Auto,Auto,*" Padding="20" RowSpacing="20">
+                <!-- Estatísticas -->
+                <Frame Grid.Row="0" BorderColor="{StaticResource Primary}" Padding="15" CornerRadius="10">
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
+                            <Label Text="{Binding TotalNotas}" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="Notas Processadas" FontSize="14" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                            <Label Text="{Binding TotalGasto, StringFormat='{0:C}'}" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="Total Gasto" FontSize="14" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                            <Label Text="{Binding MediaGasto, StringFormat='{0:C}'}" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="Média por Nota" FontSize="14" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Frame>
+
+                <!-- Análise de ML -->
+                <Frame Grid.Row="1" BorderColor="{StaticResource Primary}" Padding="15" CornerRadius="10">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Análise de Gastos" FontSize="18" FontAttributes="Bold"/>
+                        <Label Text="{Binding AnaliseML}" FontSize="14" TextType="Html"/>
+                        <Button Text="Gerar Análise"
+                                Command="{Binding GerarAnaliseCommand}"
+                                IsEnabled="{Binding !IsBusy}"
+                                HorizontalOptions="End"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Chatbot -->
+                <Frame Grid.Row="2" BorderColor="{StaticResource Primary}" Padding="15" CornerRadius="10">
+                    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10">
+                        <Label Grid.Row="0" Text="Assistente Virtual" FontSize="18" FontAttributes="Bold"/>
+
+                        <ScrollView Grid.Row="1" HeightRequest="200">
+                            <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Mensagens}" BackgroundColor="Cyan" >
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate>
+                                        <Frame Padding="10"
+                                               BackgroundColor="{Binding IsUser, Converter={StaticResource InverseBoolConverter}, ConverterParameter='#f0f0f0|#e1f5fe'}"
+                                               HorizontalOptions="{Binding IsUser, Converter={StaticResource InverseBoolConverter}, ConverterParameter='End|Start'}"
+                                               WidthRequest="280"
+                                               Margin="5">
+                                            <Label Text="{Binding Texto}" TextType="Html"/>
+                                        </Frame>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </ScrollView>
+
+                        <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+                            <Entry Grid.Column="0"
+                                   Placeholder="Digite sua pergunta..."
+                                   Text="{Binding PerguntaAtual}"/>
+                            <Button Grid.Column="1"
+                                    Text="Enviar"
+                                    Command="{Binding EnviarPerguntaCommand}"
+                                    IsEnabled="{Binding !IsBusy}"/>
+                        </Grid>
+                    </Grid>
+                </Frame>
+            </Grid>
+        </ScrollView>
+
+        <!-- Rodapé com indicador de carregamento -->
+        <Grid Grid.Row="2" BackgroundColor="{StaticResource Primary}" HeightRequest="40">
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="White"
+                               HorizontalOptions="Center"/>
+        </Grid>
+    </Grid>
+</ContentPage>

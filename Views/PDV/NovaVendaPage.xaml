@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="App.Views.PDV.NovaVendaPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="PDV - Nova Venda"
+             BackgroundColor="#f8fafc">
+
+    <Grid>
+        <!-- HEADER -->
+        <Border BackgroundColor="#10b981" Padding="15,10">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto" VerticalOptions="Center">
+                <Image 
+                       Source="Icons/shopping_cart.svg" 
+                       WidthRequest="32" 
+                       HeightRequest="32"/>
+
+                <StackLayout Spacing="2" Margin="10,0,0,0">
+                    <Label Text="Nova Venda" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           TextColor="White"/>
+                    <Label x:Name="VendaNumeroLabel" 
+                           Text="Venda #001" 
+                           FontSize="14" 
+                           TextColor="#d1fae5"/>
+                </StackLayout>
+
+                <Button Grid.Column="2"
+                        x:Name="ClienteButton"
+                        Text="👤 Cliente"
+                        BackgroundColor="#059669"
+                        TextColor="White"
+                        CornerRadius="6"
+                        Padding="10,6"
+                        FontSize="14"
+                        Margin="0,0,10,0"
+                        />
+
+                <Button Grid.Column="3"
+                        x:Name="MenuButton"
+                        Text="⋮"
+                        FontSize="20"
+                        BackgroundColor="Transparent"
+                        TextColor="White"
+                        WidthRequest="40"
+                        HeightRequest="40"
+                        />
+            </Grid>
+        </Border>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="2*,*" ColumnSpacing="10" Padding="10">
+
+            <!-- COLUNA ESQUERDA -->
+            <StackLayout Spacing="10">
+
+                <!-- Busca de Produtos -->
+                <Border BackgroundColor="White"  Padding="15">
+                    <StackLayout Spacing="10">
+                        <Label Text="🔍 Buscar Produto" FontSize="16" FontAttributes="Bold" TextColor="#374151"/>
+
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                            <Entry x:Name="BuscaProdutoEntry"
+                                   Placeholder="Digite código, nome ou código de barras..."
+                                   FontSize="14"
+                                   />
+
+                            <Button Grid.Column="1"
+                                    x:Name="ScanButton"
+                                    Text="📷"
+                                    FontSize="16"
+                                    BackgroundColor="#3b82f6"
+                                    TextColor="White"
+                                    CornerRadius="6"
+                                    WidthRequest="40"
+                                    HeightRequest="40"
+                                    />
+
+                            <Button Grid.Column="2"
+                                    x:Name="AdicionarButton"
+                                    Text="+"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    BackgroundColor="#10b981"
+                                    TextColor="White"
+                                    CornerRadius="6"
+                                    WidthRequest="40"
+                                    HeightRequest="40"
+                                    />
+                        </Grid>
+
+                        <!-- Resultado da Busca -->
+                        <Border x:Name="ResultadoBuscaBorder"
+                                IsVisible="False"
+                                BackgroundColor="#f9fafb"
+                                Padding="10">
+                            <StackLayout x:Name="ResultadoBuscaContainer" Spacing="5"/>
+                        </Border>
+                    </StackLayout>
+                </Border>
+
+                <!-- Categorias -->
+                <Border BackgroundColor="White"   Padding="15">
+                    <StackLayout Spacing="10">
+                        <Label Text="📂 Categorias" FontSize="16" FontAttributes="Bold" TextColor="#374151"/>
+                        <ScrollView Orientation="Horizontal" HeightRequest="60">
+                            <StackLayout x:Name="CategoriasContainer" Orientation="Horizontal" Spacing="8"/>
+                        </ScrollView>
+                    </StackLayout>
+                </Border>
+
+                <!-- Produtos Disponíveis -->
+                <Border BackgroundColor="White"  Padding="15">
+                    <StackLayout Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="📦 Produtos Disponíveis" FontSize="16" FontAttributes="Bold" TextColor="#374151"/>
+                            <Label x:Name="TotalProdutosLabel" Text="0 produtos" FontSize="12" TextColor="#6b7280"/>
+                        </Grid>
+
+                        <CollectionView x:Name="ProdutosContainer" HeightRequest="300"/>
+                    </StackLayout>
+                </Border>
+            </StackLayout>
+
+            <!-- COLUNA DIREITA -->
+            <StackLayout Grid.Column="1" Spacing="10">
+                <!-- Carrinho -->
+                <Border BackgroundColor="White"  Padding="15">
+                    <StackLayout Spacing="10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="🛒 Carrinho" FontSize="16" FontAttributes="Bold" TextColor="#374151"/>
+                            <Label x:Name="ItensCarrinhoLabel" Text="0 itens" FontSize="12" TextColor="#6b7280"/>
+                        </Grid>
+                        <CollectionView x:Name="CarrinhoContainer" HeightRequest="200"/>
+                        <Button x:Name="LimparCarrinhoButton"
+                                Text="🗑️ Limpar"
+                                BackgroundColor="#ef4444"
+                                TextColor="White"
+                                CornerRadius="6"
+                                Padding="0,8"
+                                FontSize="14"
+                                IsVisible="False"
+                                />
+                    </StackLayout>
+                </Border>
+
+                <!-- Totais -->
+                <Border BackgroundColor="White"  Padding="15">
+                    <StackLayout Spacing="8">
+                        <Label Text="💰 Totais" FontSize="16" FontAttributes="Bold" TextColor="#374151"/>
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="5">
+                            <Label Text="Subtotal:" FontSize="14" TextColor="#6b7280"/>
+                            <Label x:Name="SubtotalLabel" Text="R$ 0,00" FontSize="14" TextColor="#374151" Grid.Column="1"/>
+                            <Label Text="Desconto:" FontSize="14" TextColor="#6b7280" Grid.Row="1"/>
+                            <Label x:Name="DescontoLabel" Text="R$ 0,00" FontSize="14" TextColor="#ef4444" Grid.Row="1" Grid.Column="1"/>
+                            <BoxView Grid.Row="2" Grid.ColumnSpan="2" Color="#e5e7eb" HeightRequest="1" Margin="0,5"/>
+                            <Label Text="TOTAL:" FontSize="18" FontAttributes="Bold" TextColor="#059669" Grid.Row="3"/>
+                            <Label x:Name="TotalLabel" Text="R$ 0,00" FontSize="18" FontAttributes="Bold" TextColor="#059669" Grid.Row="3" Grid.Column="1"/>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <Button Grid.Column="0" x:Name="DescontoButton" Text="% Desconto" BackgroundColor="#f59e0b"
+                                    TextColor="White" CornerRadius="6" Padding="0,8" FontSize="12"
+                                    />
+                            <Button Grid.Column="1" x:Name="RemoverDescontoButton" Text="✖ Remover"
+                                    BackgroundColor="#6b7280" TextColor="White" CornerRadius="6"
+                                    Padding="0,8" FontSize="12" IsVisible="False"
+                                    />
+                        </Grid>
+                    </StackLayout>
+                </Border>
+
+                <!-- Cliente Selecionado -->
+                <Border x:Name="ClienteSelecionadoBorder" IsVisible="False"
+                        BackgroundColor="White"  Padding="15">
+                    <StackLayout Spacing="8">
+                        <Label Text="👤 Cliente" FontSize="16" FontAttributes="Bold" TextColor="#374151"/>
+                        <Label x:Name="ClienteNomeLabel" Text="Nome do Cliente" FontSize="14" FontAttributes="Bold" TextColor="#059669"/>
+                        <Label x:Name="ClienteCpfLabel" Text="CPF: 000.000.000-00" FontSize="12" TextColor="#6b7280"/>
+                        <Button x:Name="RemoverClienteButton" Text="✖ Remover Cliente" BackgroundColor="#ef4444"
+                                TextColor="White" CornerRadius="6" Padding="0,6" FontSize="12"
+                                />
+                    </StackLayout>
+                </Border>
+            </StackLayout>
+        </Grid>
+
+        <!-- FOOTER -->
+        <Border Grid.Row="2" BackgroundColor="White"   Padding="15,10">
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <Button Text="❌ Cancelar" BackgroundColor="#6b7280" TextColor="White"
+                        CornerRadius="8" Padding="0,12" FontSize="16"
+                        />
+                <Button Text="💾 Salvar" BackgroundColor="#f59e0b" TextColor="White"
+                        CornerRadius="8" Padding="0,12" FontSize="16"
+                        />
+                <Button Text="✅ Finalizar Venda" BackgroundColor="#10b981" TextColor="White"
+                        CornerRadius="8" Padding="0,12" FontSize="16" FontAttributes="Bold"
+                        />
+            </Grid>
+        </Border>
+
+        <!-- LOADING -->
+        <Grid x:Name="LoadingOverlay" IsVisible="False" BackgroundColor="#80000000">
+            <Border BackgroundColor="White"  Padding="30"
+                    HorizontalOptions="Center" VerticalOptions="Center">
+                <StackLayout Spacing="15">
+                    <ActivityIndicator IsRunning="True" Color="#10b981" WidthRequest="40" HeightRequest="40"/>
+                    <Label x:Name="LoadingLabel" Text="Processando..." FontSize="16"
+                           TextColor="#374151" HorizontalOptions="Center"/>
+                </StackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+
+</ContentPage>

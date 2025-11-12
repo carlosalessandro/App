@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="App.Views.ConfigPage"
+             Title="Configurações">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Frame BorderColor="LightGray" Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Configurações da API NFC-e" FontSize="18" FontAttributes="Bold" TextColor="DarkGreen" />
+
+                    <Label Text="Habilitar consulta na SEFAZ" />
+                    <Switch x:Name="ApiEnabledSwitch" IsToggled="True" />
+
+                    <Label Text="Chave de Acesso API (opcional)" />
+                    <Entry x:Name="NfceApiKeyEntry" Placeholder="Chave de acesso da API (se necessário)" />
+
+                    <Label Text="URL API Customizada (opcional)" />
+                    <Entry x:Name="NfceApiUrlEntry" Placeholder="URL customizada da API SEFAZ" />
+
+                    <Label Text="Timeout (segundos)" />
+                    <HorizontalStackLayout Spacing="10">
+                        <Slider x:Name="ApiTimeoutSlider" Minimum="10" Maximum="60" Value="30" WidthRequest="250" />
+                        <Label x:Name="ApiTimeoutLabel" Text="30" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="Habilitar cache local" />
+                    <Switch x:Name="CacheEnabledSwitch" IsToggled="True" />
+
+                    <Label Text="Tentativas de reconexão" />
+                    <HorizontalStackLayout Spacing="10">
+                        <Slider x:Name="RetryAttemptsSlider" Minimum="1" Maximum="5" Value="3" WidthRequest="250" />
+                        <Label x:Name="RetryAttemptsLabel" Text="3" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <Button Text="Testar Conexão API" Clicked="OnTestApiConnectionClicked"
+                            BackgroundColor="DarkGreen" TextColor="White" Margin="0,10,0,0" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BorderColor="LightGray" Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Configurações do ChatGPT" FontSize="18" FontAttributes="Bold" TextColor="Peru" />
+
+                    <Label Text="Chave API" />
+                    <Entry x:Name="ApiKeyEntry" Placeholder="Insira sua chave API do OpenAI" IsPassword="True" />
+
+                    <Label Text="Endpoint" />
+                    <Entry x:Name="EndpointEntry" Placeholder="Endpoint da API (opcional)" />
+
+                    <Label Text="Temperatura" />
+                    <HorizontalStackLayout Spacing="10">
+                        <Slider x:Name="TemperatureSlider" Minimum="0" Maximum="1" Value="0.7" WidthRequest="250" />
+                        <Label x:Name="TemperatureLabel" Text="0.7" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BorderColor="LightGray" Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Configurações do Dashboard" FontSize="18" FontAttributes="Bold" TextColor="Peru" />
+
+                    <Label Text="Atualização automática" />
+                    <Switch x:Name="AutoRefreshSwitch" IsToggled="False" />
+
+                    <Label Text="Máximo de notas para análise" />
+                    <HorizontalStackLayout Spacing="10">
+                        <Slider x:Name="MaxNotasSlider" Minimum="10" Maximum="500" Value="100" WidthRequest="250" />
+                        <Label x:Name="MaxNotasLabel" Text="100" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="Tipo de gráfico padrão" />
+                    <Picker x:Name="ChartTypePicker">
+                        <Picker.Items>
+                            <x:String>Barras</x:String>
+                            <x:String>Pizza</x:String>
+                            <x:String>Linha</x:String>
+                        </Picker.Items>
+                        <Picker.SelectedIndex>0</Picker.SelectedIndex>
+                    </Picker>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame BorderColor="LightGray" Padding="15" CornerRadius="10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Configurações de Machine Learning" FontSize="18" FontAttributes="Bold" TextColor="Peru" />
+
+                    <Label Text="Habilitar predições" />
+                    <Switch x:Name="EnablePredictionsSwitch" IsToggled="True" />
+
+                    <Label Text="Mínimo de dados para análise" />
+                    <HorizontalStackLayout Spacing="10">
+                        <Slider x:Name="MinDataPointsSlider" Minimum="3" Maximum="20" Value="5" WidthRequest="250" />
+                        <Label x:Name="MinDataPointsLabel" Text="5" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <Label Text="Máximo de categorias na análise" />
+                    <HorizontalStackLayout Spacing="10">
+                        <Slider x:Name="MaxCategoriesSlider" Minimum="3" Maximum="10" Value="5" WidthRequest="250" />
+                        <Label x:Name="MaxCategoriesLabel" Text="5" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Salvar Configurações" Clicked="OnSaveButtonClicked" BackgroundColor="Peru" TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

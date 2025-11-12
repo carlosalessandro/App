@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="App.Views.NFCeItemsView"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Itens da NFC-e"
+             BackgroundColor="#f8fafc">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Grid.Resources>
+            <!-- Adicione recursos aqui se necessário -->
+        </Grid.Resources>
+        <Grid>
+            <!-- Header com informações da nota -->
+            <Border Grid.Row="0" 
+                    BackgroundColor="#1e40af" 
+                    Stroke="#1e40af" 
+                    StrokeThickness="0" 
+                    Padding="20,15">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                    <!-- Ícone -->
+                    <Image Grid.Column="0" 
+                           Source="Icons/invoice.svg" 
+                           WidthRequest="40" 
+                           HeightRequest="40"/>
+                    <!-- Informações básicas -->
+                    <StackLayout Grid.Column="1" Spacing="2">
+                        <Label x:Name="EmitenteLabel" 
+                               Text="Carregando..." 
+                               FontSize="18" 
+                               FontAttributes="Bold" 
+                               TextColor="White"/>
+                        <Label x:Name="DataLabel" 
+                               Text="Data: --/--/----" 
+                               FontSize="14" 
+                               TextColor="#e2e8f0"/>
+                        <Label x:Name="ValorTotalLabel" 
+                               Text="Total: R$ 0,00" 
+                               FontSize="16" 
+                               FontAttributes="Bold" 
+                               TextColor="#10b981"/>
+                    </StackLayout>
+                    <!-- Botão de ações -->
+                    <Button Grid.Column="2" 
+                            x:Name="ActionsButton" 
+                            Text="⋮" 
+                            FontSize="24" 
+                            BackgroundColor="Transparent" 
+                            TextColor="White" 
+                            WidthRequest="40" 
+                            HeightRequest="40"
+                            Clicked="OnActionsButtonClicked"/>
+                </Grid>
+            </Border>
+
+            <!-- Lista de itens -->
+            <ScrollView Grid.Row="1" Padding="10">
+                <StackLayout x:Name="ItemsContainer" Spacing="8">
+                    <!-- Header da lista -->
+                    <Border BackgroundColor="White" 
+                            Stroke="#e5e7eb" 
+                            StrokeThickness="1" 
+                            Padding="15,10">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" 
+                                   x:Name="ItemsCountLabel" 
+                                   Text="0 itens encontrados" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#374151"/>
+                            <Button Grid.Column="1" 
+                                    x:Name="RefreshButton" 
+                                    Text="🔄" 
+                                    FontSize="16" 
+                                    BackgroundColor="#3b82f6" 
+                                    TextColor="White" 
+                                    CornerRadius="6" 
+                                    Padding="8,4"
+                                    Clicked="OnRefreshButtonClicked"/>
+                        </Grid>
+                    </Border>
+                    <!-- Container dinâmico para itens -->
+                    <StackLayout x:Name="DynamicItemsContainer" Spacing="8"/>
+                    <!-- Mensagem quando não há itens -->
+                    <Border x:Name="NoItemsMessage" 
+                            IsVisible="False"
+                            BackgroundColor="White" 
+                            Stroke="#f3f4f6" 
+                            StrokeThickness="1" 
+                            Padding="40,30">
+                        <StackLayout Spacing="15" HorizontalOptions="Center">
+                            <Image Source="Icons/shopping_cart.svg" 
+                                   WidthRequest="64" 
+                                   HeightRequest="64" 
+                                   Opacity="0.5"/>
+                            <Label Text="Nenhum item encontrado" 
+                                   FontSize="18" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#9ca3af" 
+                                   HorizontalOptions="Center"/>
+                            <Label Text="Tente extrair novamente ou verifique se a nota foi carregada corretamente." 
+                                   FontSize="14" 
+                                   TextColor="#6b7280" 
+                                   HorizontalOptions="Center" 
+                                   HorizontalTextAlignment="Center"/>
+                            <Button Text="🔍 Tentar Novamente" 
+                                    BackgroundColor="#10b981" 
+                                    TextColor="White" 
+                                    CornerRadius="8" 
+                                    Padding="20,10"
+                                    Clicked="OnRetryButtonClicked"/>
+                        </StackLayout>
+                    </Border>
+                </StackLayout>
+            </ScrollView>
+
+            <!-- Footer com ações -->
+            <Border Grid.Row="2" 
+                    BackgroundColor="White" 
+                    Stroke="#e5e7eb" 
+                    StrokeThickness="1" 
+                    Padding="15,10">
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                    <Button Grid.Column="0" 
+                            x:Name="SaveButton" 
+                            Text="💾 Salvar" 
+                            BackgroundColor="#10b981" 
+                            TextColor="White" 
+                            CornerRadius="8" 
+                            Padding="0,12"
+                            Clicked="OnSaveButtonClicked"/>
+                    <Button Grid.Column="1" 
+                            x:Name="ShareButton" 
+                            Text="📤 Compartilhar" 
+                            BackgroundColor="#8b5cf6" 
+                            TextColor="White" 
+                            CornerRadius="8" 
+                            Padding="0,12"
+                            Clicked="OnShareButtonClicked"/>
+                    <Button Grid.Column="2" 
+                            x:Name="ExportButton" 
+                            Text="📊 Exportar" 
+                            BackgroundColor="#f59e0b" 
+                            TextColor="White" 
+                            CornerRadius="8" 
+                            Padding="0,12"
+                            Clicked="OnExportButtonClicked"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Loading Overlay -->
+        <Grid x:Name="LoadingOverlay" 
+              IsVisible="False" 
+              BackgroundColor="#80000000">
+            <Border BackgroundColor="White" 
+                    Stroke="#e5e7eb" 
+                    StrokeThickness="1" 
+                    Padding="30" 
+                    HorizontalOptions="Center" 
+                    VerticalOptions="Center">
+                <StackLayout Spacing="15">
+                    <ActivityIndicator IsRunning="True" 
+                                       Color="#1e40af" 
+                                       WidthRequest="40" 
+                                       HeightRequest="40"/>
+                    <Label x:Name="LoadingLabel" 
+                           Text="Extraindo itens..." 
+                           FontSize="16" 
+                           TextColor="#374151" 
+                           HorizontalOptions="Center"/>
+                </StackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

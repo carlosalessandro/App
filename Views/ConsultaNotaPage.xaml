@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="App.Views.ConsultaNotaPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="{Binding Title}"
+             BackgroundColor="#f8fafc">
+
+    <Grid RowDefinitions="Auto,*">
+        
+        <!-- Header com Status -->
+        <Border Grid.Row="0" 
+                BackgroundColor="#3b82f6" 
+                Padding="20,15">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                
+                <Image Grid.Column="0" 
+                       Source="Icons/qr_scanner.svg" 
+                       WidthRequest="32" 
+                       HeightRequest="32"/>
+                
+                <StackLayout Grid.Column="1" 
+                             Spacing="2" 
+                             Margin="15,0,0,0">
+                    <Label Text="Consulta de Notas Fiscais" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           TextColor="White"/>
+                    <Label Text="{Binding StatusConsulta}" 
+                           FontSize="14" 
+                           TextColor="#e2e8f0"/>
+                </StackLayout>
+                
+                <!-- Indicador de Loading -->
+                <ActivityIndicator Grid.Column="2" 
+                                   IsVisible="{Binding IsConsultando}" 
+                                   IsRunning="{Binding IsConsultando}" 
+                                   Color="White" 
+                                   WidthRequest="24" 
+                                   HeightRequest="24"/>
+            </Grid>
+        </Border>
+
+        <!-- Conteúdo Principal -->
+        <ScrollView Grid.Row="1" Padding="15">
+            <StackLayout Spacing="15">
+
+                <!-- Seção de Consulta -->
+                <Border BackgroundColor="White" 
+                        Stroke="#e5e7eb" 
+                        StrokeThickness="1" 
+                        Padding="20" 
+                       
+                    >
+                    <StackLayout Spacing="15">
+                        
+                        <Label Text="🔍 Nova Consulta" 
+                               FontSize="18" 
+                               FontAttributes="Bold" 
+                               TextColor="#374151"/>
+                        
+                        <!-- Campo URL -->
+                        <StackLayout Spacing="8">
+                            <Label Text="URL da Nota Fiscal:" 
+                                   FontSize="14" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#6b7280"/>
+                            
+                            <Entry Text="{Binding UrlConsulta}" 
+                                   Placeholder="Cole aqui a URL da nota fiscal..." 
+                                   FontSize="14" 
+                                   BackgroundColor="#f9fafb" 
+                                   IsEnabled="{Binding IsConsultando, Converter={StaticResource InvertedBoolConverter}}"/>
+                            
+                            <Label Text="💡 Dica: Cole a URL completa do portal SC" 
+                                   FontSize="12" 
+                                   TextColor="#9ca3af" 
+                                   IsVisible="{Binding UrlConsulta, Converter={StaticResource StringToBoolConverter}, ConverterParameter=Inverted}"/>
+                        </StackLayout>
+                        
+                        <!-- Botões de Ação -->
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                            
+                            <Button Grid.Column="0" 
+                                    Text="🔍 Consultar" 
+                                    Command="{Binding ConsultarCommand}" 
+                                    BackgroundColor="#10b981" 
+                                    TextColor="White" 
+                                    CornerRadius="8" 
+                                    Padding="0,12" 
+                                    FontSize="16" 
+                                    FontAttributes="Bold"/>
+                            
+                            <Button Grid.Column="1" 
+                                    Text="📋 Colar URL" 
+                                    BackgroundColor="#3b82f6" 
+                                    TextColor="White" 
+                                    CornerRadius="8" 
+                                    Padding="0,12" 
+                                    FontSize="14"
+                                    Clicked="OnColarUrlClicked"/>
+                            
+                            <Button Grid.Column="2" 
+                                    Text="🗑️ Limpar" 
+                                    Command="{Binding LimparCommand}" 
+                                    BackgroundColor="#6b7280" 
+                                    TextColor="White" 
+                                    CornerRadius="8" 
+                                    Padding="0,12" 
+                                    FontSize="14"/>
+                        </Grid>
+                        
+                        <!-- Mensagem de Erro -->
+                        <Border IsVisible="{Binding HasError}" 
+                                BackgroundColor="#fef2f2" 
+                                Stroke="#f87171" 
+                                StrokeThickness="1" 
+                                Padding="15" 
+                                >
+                            <StackLayout Orientation="Horizontal" Spacing="10">
+                                <Label Text="⚠️" 
+                                       FontSize="16" 
+                                       VerticalOptions="Center"/>
+                                <Label Text="{Binding ErrorMessage}" 
+                                       FontSize="14" 
+                                       TextColor="#dc2626" 
+                                       VerticalOptions="Center" 
+                                       HorizontalOptions="FillAndExpand"/>
+                            </StackLayout>
+                        </Border>
+                    </StackLayout>
+                </Border>
+
+                <!-- Dados da Nota -->
+                <Border IsVisible="{Binding HasNota}" 
+                        BackgroundColor="White" 
+                        Stroke="#e5e7eb" 
+                        StrokeThickness="1" 
+                        Padding="20" 
+                        >
+                    <StackLayout Spacing="15">
+                        
+                        <!-- Header da Nota -->
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" 
+                                   Text="📄 Dados da Nota" 
+                                   FontSize="18" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#374151"/>
+                            <Button Grid.Column="1" 
+                                    Text="💾 Salvar" 
+                                    Command="{Binding SalvarCommand}" 
+                                    BackgroundColor="#059669" 
+                                    TextColor="White" 
+                                    CornerRadius="6" 
+                                    Padding="15,8" 
+                                    FontSize="14"/>
+                        </Grid>
+                        
+                        <!-- Informações Básicas -->
+                        <Border BackgroundColor="#f0f9ff" 
+                                Stroke="#0ea5e9" 
+                                StrokeThickness="1" 
+                                Padding="15" 
+                                >
+                            <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="8">
+                                
+                                <Grid Grid.Row="0" ColumnDefinitions="Auto,*">
+                                    <Label Grid.Column="0" 
+                                           Text="🏪 Emitente:" 
+                                           FontSize="14" 
+                                           FontAttributes="Bold" 
+                                           TextColor="#0369a1" 
+                                           WidthRequest="100"/>
+                                    <Label Grid.Column="1" 
+                                           Text="{Binding NotaAtual.NomeEmitente}" 
+                                           FontSize="14" 
+                                           TextColor="#374151"/>
+                                </Grid>
+                                
+                                <Grid Grid.Row="1" ColumnDefinitions="Auto,*">
+                                    <Label Grid.Column="0" 
+                                           Text="📅 Data:" 
+                                           FontSize="14" 
+                                           FontAttributes="Bold" 
+                                           TextColor="#0369a1" 
+                                           WidthRequest="100"/>
+                                    <Label Grid.Column="1" 
+                                           Text="{Binding NotaAtual.DataEmissao, StringFormat='{0:dd/MM/yyyy HH:mm}'}" 
+                                           FontSize="14" 
+                                           TextColor="#374151"/>
+                                </Grid>
+                                
+                                <Grid Grid.Row="2" ColumnDefinitions="Auto,*">
+                                    <Label Grid.Column="0" 
+                                           Text="💰 Total:" 
+                                           FontSize="14" 
+                                           FontAttributes="Bold" 
+                                           TextColor="#0369a1" 
+                                           WidthRequest="100"/>
+                                    <Label Grid.Column="1" 
+                                           Text="{Binding NotaAtual.ValorTotal, StringFormat='R$ {0:F2}'}" 
+                                           FontSize="16" 
+                                           FontAttributes="Bold" 
+                                           TextColor="#059669"/>
+                                </Grid>
+                                
+                                <Grid Grid.Row="3" ColumnDefinitions="Auto,*">
+                                    <Label Grid.Column="0" 
+                                           Text="📦 Itens:" 
+                                           FontSize="14" 
+                                           FontAttributes="Bold" 
+                                           TextColor="#0369a1" 
+                                           WidthRequest="100"/>
+                                    <Label Grid.Column="1" 
+                                           Text="{Binding ItensNota.Count}" 
+                                           FontSize="14" 
+                                           TextColor="#374151"/>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                        
+                        <!-- Lista de Itens -->
+                        <StackLayout IsVisible="{Binding ItensNota.Count, Converter={StaticResource IntToBoolConverter}}">
+                            
+                            <Label Text="📋 Itens da Nota" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#374151" 
+                                   Margin="0,10,0,5"/>
+                            
+                            <CollectionView ItemsSource="{Binding ItensNota}" 
+                                            HeightRequest="300">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BackgroundColor="#f9fafb" 
+                                                Stroke="#e5e7eb" 
+                                                StrokeThickness="1" 
+                                                Padding="12" 
+                                                Margin="0,2" 
+                                                >
+                                            <Grid RowDefinitions="Auto,Auto" RowSpacing="4">
+                                                
+                                                <!-- Nome e Valor -->
+                                                <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                                                    <Label Grid.Column="0" 
+                                                           Text="{Binding Descricao}" 
+                                                           FontSize="14" 
+                                                           FontAttributes="Bold" 
+                                                           TextColor="#111827" 
+                                                           LineBreakMode="WordWrap"/>
+                                                    <Label Grid.Column="1" 
+                                                           Text="{Binding ValorTotal, StringFormat='R$ {0:F2}'}" 
+                                                           FontSize="14" 
+                                                           FontAttributes="Bold" 
+                                                           TextColor="#059669"/>
+                                                </Grid>
+                                                
+                                                <!-- Detalhes -->
+                                                <Grid Grid.Row="1" ColumnDefinitions="*,*,*">
+                                                    <Label Grid.Column="0" 
+                                                           Text="{Binding Codigo, StringFormat='Cód: {0}'}" 
+                                                           FontSize="12" 
+                                                           TextColor="#6b7280"/>
+                                                    <Label Grid.Column="1" 
+                                                           Text="{Binding Quantidade, StringFormat='Qtd: {0:F3}'}" 
+                                                           FontSize="12" 
+                                                           TextColor="#6b7280"/>
+                                                    <Label Grid.Column="2" 
+                                                           Text="{Binding ValorUnitario, StringFormat='Unit: R$ {0:F2}'}" 
+                                                           FontSize="12" 
+                                                           TextColor="#6b7280"/>
+                                                </Grid>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </StackLayout>
+                        
+                        <!-- Ações da Nota -->
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                            <Button Grid.Column="0" 
+                                    Text="📤 Compartilhar" 
+                                    BackgroundColor="#8b5cf6" 
+                                    TextColor="White" 
+                                    CornerRadius="8" 
+                                    Padding="0,10" 
+                                    FontSize="14"
+                                    Clicked="OnCompartilharClicked"/>
+                            <Button Grid.Column="1" 
+                                    Text="📊 Exportar" 
+                                    BackgroundColor="#f59e0b" 
+                                    TextColor="White" 
+                                    CornerRadius="8" 
+                                    Padding="0,10" 
+                                    FontSize="14"
+                                    Clicked="OnExportarClicked"/>
+                        </Grid>
+                    </StackLayout>
+                </Border>
+
+                <!-- Histórico -->
+                <Border BackgroundColor="White" 
+                        Stroke="#e5e7eb" 
+                        StrokeThickness="1" 
+                        Padding="20" 
+                        >
+                    <StackLayout Spacing="15">
+                        
+                        <!-- Header do Histórico -->
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" 
+                                   Text="📚 Histórico de Consultas" 
+                                   FontSize="18" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#374151"/>
+                            <Button Grid.Column="1" 
+                                    Text="🔄" 
+                                    Command="{Binding CarregarHistoricoCommand}" 
+                                    BackgroundColor="#6b7280" 
+                                    TextColor="White" 
+                                    CornerRadius="6" 
+                                    WidthRequest="40" 
+                                    HeightRequest="40"/>
+                        </Grid>
+                        
+                        <!-- Lista do Histórico -->
+                        <CollectionView ItemsSource="{Binding HistoricoNotas}" 
+                                        HeightRequest="200" 
+                                        SelectionMode="Single" 
+                                        SelectedItem="{Binding NotaAtual}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BackgroundColor="#fafafa" 
+                                            Stroke="#d1d5db" 
+                                            StrokeThickness="1" 
+                                            Padding="12" 
+                                            Margin="0,2" 
+                                            >
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                            
+                                            <StackLayout Grid.Column="0" Spacing="2">
+                                                <Label Text="{Binding NomeEmitente}" 
+                                                       FontSize="14" 
+                                                       FontAttributes="Bold" 
+                                                       TextColor="#111827" 
+                                                       LineBreakMode="TailTruncation"/>
+                                                <Label Text="{Binding DataEmissao, StringFormat='{0:dd/MM/yyyy HH:mm}'}" 
+                                                       FontSize="12" 
+                                                       TextColor="#6b7280"/>
+                                            </StackLayout>
+                                            
+                                            <Label Grid.Column="1" 
+                                                   Text="{Binding ValorTotal, StringFormat='R$ {0:F2}'}" 
+                                                   FontSize="14" 
+                                                   FontAttributes="Bold" 
+                                                   TextColor="#059669" 
+                                                   VerticalOptions="Center"/>
+                                        </Grid>
+                                        
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelecionarNotaCommand}" 
+                                                                  CommandParameter="{Binding}"/>
+                                        </Border.GestureRecognizers>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                            
+                            <CollectionView.EmptyView>
+                                <StackLayout Padding="20" Spacing="10">
+                                    <Label Text="📭" 
+                                           FontSize="48" 
+                                           HorizontalOptions="Center" 
+                                           TextColor="#9ca3af"/>
+                                    <Label Text="Nenhuma consulta no histórico" 
+                                           FontSize="16" 
+                                           HorizontalOptions="Center" 
+                                           TextColor="#6b7280"/>
+                                    <Label Text="Faça sua primeira consulta!" 
+                                           FontSize="14" 
+                                           HorizontalOptions="Center" 
+                                           TextColor="#9ca3af"/>
+                                </StackLayout>
+                            </CollectionView.EmptyView>
+                        </CollectionView>
+                    </StackLayout>
+                </Border>
+
+                <!-- URLs de Exemplo -->
+                <Border BackgroundColor="White" 
+                        Stroke="#e5e7eb" 
+                        StrokeThickness="1" 
+                        Padding="20" 
+                        >
+                    <StackLayout Spacing="10">
+                        
+                        <Label Text="🔗 URLs de Exemplo" 
+                               FontSize="16" 
+                               FontAttributes="Bold" 
+                               TextColor="#374151"/>
+                        
+                        <Button Text="📝 Usar URL de Exemplo SC" 
+                                BackgroundColor="#0ea5e9" 
+                                TextColor="White" 
+                                CornerRadius="8" 
+                                Padding="0,10" 
+                                FontSize="14"
+                                Clicked="OnUsarExemploClicked"/>
+                        
+                        <Label Text="💡 Dica: Você pode colar qualquer URL do portal SC aqui para teste" 
+                               FontSize="12" 
+                               TextColor="#9ca3af" 
+                               HorizontalOptions="Center"/>
+                    </StackLayout>
+                </Border>
+
+            </StackLayout>
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

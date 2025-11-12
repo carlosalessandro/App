@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="App.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:App"
+    xmlns:views="clr-namespace:App.Views"
+    FlyoutHeaderBehavior="CollapseOnScroll"
+    FlyoutBackgroundColor="{AppThemeBinding Light={StaticResource White}, Dark={StaticResource Gray950}}"
+    Title="App">
+
+    <!-- Cabeçalho do Menu Lateral -->
+    <Shell.FlyoutHeader>
+        <Grid HeightRequest="200" BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Gray900}}">
+            <Image Source="dotnet_bot.png" HeightRequest="100" WidthRequest="100" />
+            <Label Text="Sistema NFC-e" TextColor="White" FontSize="24" FontAttributes="Bold" 
+                   VerticalOptions="End" Margin="20,0,0,20"/>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- Rota de Login (não aparece no menu) -->
+    <ShellContent
+        Route="login"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        FlyoutItemIsVisible="False" />
+
+    <!-- Menu Principal -->
+    <FlyoutItem Title="Principal" Icon="dotnet_bot.png">
+        <ShellContent
+            Title="Home"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="main" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="QR Code" Icon="dotnet_bot.png">
+        <ShellContent
+        Title="Home"
+       ContentTemplate="{DataTemplate views:QRCodePage}"
+        Route="main" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Items" Icon="list.png">
+        <ShellContent
+        Title="Itens"
+        ContentTemplate="{DataTemplate views:ItemListPage}"
+        Route="main" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Dashboard" Icon="chart.png">
+    <ShellContent
+    Title="Itens"
+    ContentTemplate="{DataTemplate views:DashboardPage}"
+    Route="main" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Configurações" Icon="settings.png">
+    <ShellContent
+    Title="Itens"
+    ContentTemplate="{DataTemplate views:ConfigPage}"
+    Route="main" />
+    </FlyoutItem>
+
+
+
+    <!-- Item de Logout -->
+    <MenuItem Text="Sair" IconImageSource="dotnet_bot.png" Command="{Binding LogoutCommand}" />
+
+</Shell>
